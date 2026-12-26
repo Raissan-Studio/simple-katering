@@ -277,17 +277,18 @@ export function OrderForm() {
           </div>
 
           <fieldset
+            aria-invalid={errors.method ? true : undefined}
             aria-describedby={errors.method ? "method-error" : undefined}
           >
             <legend className={LABEL_CLASS}>Cara terima</legend>
-            <div className="mt-2 grid grid-cols-2 gap-3">
+            <div className="mt-2 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
               {METHOD_OPTIONS.map((option) => {
                 const selected = order.method === option.value;
 
                 return (
                   <label
                     key={option.value}
-                    className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-control border-2 px-2 transition-colors duration-150 ${
+                    className={`flex min-h-12 cursor-pointer items-center gap-2 rounded-control border-2 px-2 transition-colors duration-150 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-focus ${
                       selected
                         ? "border-primary bg-surface"
                         : "border-control bg-bg hover:border-primary"
@@ -306,7 +307,7 @@ export function OrderForm() {
                       aria-describedby={
                         errors.method ? "method-error" : undefined
                       }
-                      className="h-5 w-5 shrink-0 accent-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus"
+                      className="h-5 w-5 shrink-0 accent-primary focus-visible:outline-none"
                     />
                     <span className="text-base leading-6 text-text">
                       {option.label}
@@ -386,21 +387,19 @@ export function OrderForm() {
                   <>
                     <span className="font-semibold whitespace-nowrap text-error">
                       Kurang {shortfall} porsi
-                    </span>
-                    <span className="text-muted"> · </span>
+                      <span className="text-muted">{"\u00A0·"}</span>
+                    </span>{" "}
                   </>
                 ) : null}
                 {isOverMaximum ? (
                   <>
-                    <span className="font-semibold whitespace-nowrap text-error">
+                    <span className="font-semibold text-error">
                       {ERROR_MESSAGES.itemsMax}
-                    </span>
-                    <span className="text-muted"> · </span>
+                      <span className="text-muted">{"\u00A0·"}</span>
+                    </span>{" "}
                   </>
                 ) : null}
-                <span className="whitespace-nowrap text-muted">
-                  Belum termasuk ongkir.
-                </span>
+                <span className="text-muted">Belum termasuk ongkir.</span>
               </p>
             </div>
             <button

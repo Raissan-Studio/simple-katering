@@ -174,6 +174,7 @@ export function OrderSummary({ order, onEdit }: OrderSummaryProps) {
           className={PRIMARY_LINK_CLASS}
         >
           Kirim lewat WhatsApp
+          <span className="sr-only"> (membuka tab baru)</span>
         </a>
         <button
           type="button"

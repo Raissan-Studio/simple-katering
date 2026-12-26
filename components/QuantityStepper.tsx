@@ -59,7 +59,7 @@ export function QuantityStepper({
         onClick={() => onChange(Math.max(0, value - 1))}
         className="relative inline-flex h-11 w-11 items-center justify-center rounded-l-control border border-control bg-bg text-xl leading-none font-semibold text-text transition-colors duration-150 hover:bg-surface focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface disabled:text-control disabled:hover:bg-surface"
       >
-        −
+        <span aria-hidden="true">−</span>
       </button>
       <label htmlFor={inputId} className="sr-only">
         Jumlah porsi {itemName}
@@ -88,7 +88,7 @@ export function QuantityStepper({
         }}
         className="relative inline-flex h-11 w-11 items-center justify-center rounded-r-control border border-control bg-bg text-xl leading-none font-semibold text-text transition-colors duration-150 hover:bg-surface focus-visible:z-10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-focus disabled:cursor-not-allowed disabled:bg-surface disabled:text-control disabled:hover:bg-surface"
       >
-        +
+        <span aria-hidden="true">+</span>
       </button>
     </div>
   );
