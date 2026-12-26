@@ -2,10 +2,14 @@ import { formatDeliveryTime, formatEventDate } from "./date";
 import { calculateOrderTotals, formatRupiah, getOrderLines } from "./menu";
 import type { Order } from "./validate";
 
-const METHOD_LABELS = {
+export const METHOD_LABELS = {
   delivery: "Diantar",
   pickup: "Ambil sendiri",
 } as const;
+
+export function buildWhatsAppUrl(message: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
 
 export function formatOrderMessage(order: Order): string {
   const lines = [

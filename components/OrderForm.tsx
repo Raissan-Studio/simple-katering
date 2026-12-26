@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 
 import { getMinimumOrderDate } from "@/lib/date";
 import {
@@ -12,7 +18,9 @@ import {
 } from "@/lib/menu";
 import {
   ERROR_MESSAGES,
+  isValidOrder,
   validateOrder,
+  type Order,
   type OrderDraft,
   type OrderErrors,
   type OrderField,
@@ -20,6 +28,7 @@ import {
 } from "@/lib/validate";
 
 import { MenuList } from "./MenuList";
+import { OrderSummary } from "./OrderSummary";
 
 const METHOD_OPTIONS: readonly { value: OrderMethod; label: string }[] = [
   { value: "delivery", label: "Diantar" },
@@ -82,12 +91,23 @@ export function OrderForm() {
   const [order, setOrder] = useState<OrderDraft>(createInitialOrder);
   const [errors, setErrors] = useState<OrderErrors>({});
   const [hasSubmitted, setHasSubmitted] = useState(false);
+  const [summaryOrder, setSummaryOrder] = useState<Order | null>(null);
+  const shouldFocusFormHeading = useRef(false);
+  const menuHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const setDateInputRef = useCallback((node: HTMLInputElement | null) => {
     if (node) {
       node.min = getMinimumOrderDate();
     }
   }, []);
+
+  useEffect(() => {
+    if (summaryOrder === null && shouldFocusFormHeading.current) {
+      shouldFocusFormHeading.current = false;
+      window.scrollTo(0, 0);
+      menuHeadingRef.current?.focus({ preventScroll: true });
+    }
+  }, [summaryOrder]);
 
   const totals = calculateOrderTotals(order.items);
   const shortfall = Math.max(0, MIN_PORTIONS - totals.portions);
@@ -118,7 +138,8 @@ export function OrderForm() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const nextErrors = validateOrder(order, new Date());
+    const now = new Date();
+    const nextErrors = validateOrder(order, now);
     setErrors(nextErrors);
     setHasSubmitted(true);
 
@@ -127,7 +148,20 @@ export function OrderForm() {
       return;
     }
 
-    // Tahap 3 mengganti cabang ini dengan tampilan ringkasan.
+    if (isValidOrder(order, now)) {
+      setSummaryOrder(order);
+    }
+  }
+
+  function handleEdit() {
+    shouldFocusFormHeading.current = true;
+    setErrors({});
+    setHasSubmitted(false);
+    setSummaryOrder(null);
+  }
+
+  if (summaryOrder) {
+    return <OrderSummary order={summaryOrder} onEdit={handleEdit} />;
   }
 
   return (
@@ -143,7 +177,9 @@ export function OrderForm() {
       >
         <h2
           id="menu-heading"
-          className="text-xl leading-7 font-bold text-text"
+          ref={menuHeadingRef}
+          tabIndex={-1}
+          className="text-xl leading-7 font-bold text-text focus:outline-none"
         >
           1. Pilih menu
         </h2>

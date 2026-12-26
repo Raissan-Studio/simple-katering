@@ -3,7 +3,7 @@ import { OrderForm } from "@/components/OrderForm";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-bg pb-40 text-text">
+    <main className="min-h-screen bg-bg text-text has-[#order-form]:pb-40">
       <DemoNotice />
       <div className="px-4 md:px-6">
         <div className="mx-auto w-full max-w-[560px]">

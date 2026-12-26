@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { formatOrderMessage } from "./format-message";
+import { buildWhatsAppUrl, formatOrderMessage } from "./format-message";
 import type { Order } from "./validate";
 
 function makeOrder(overrides: Partial<Order> = {}): Order {
@@ -128,5 +128,33 @@ describe("formatOrderMessage", () => {
     const message = formatOrderMessage(makeOrder());
 
     expect(message.endsWith("\n")).toBe(false);
+  });
+});
+
+describe("buildWhatsAppUrl", () => {
+  it("membuat tautan wa.me dengan pesan ter-encode", () => {
+    const message =
+      "PESANAN (SIMULASI) - Dapur Contoh\nNama: Rina & Dito #1 🎉\nCatatan: Tanpa es";
+    const url = buildWhatsAppUrl(message);
+
+    expect(url.startsWith("https://wa.me/?text=")).toBe(true);
+    expect(url).not.toContain("\n");
+    expect(url).not.toContain(" ");
+    expect(url).not.toContain("&Dito");
+    expect(url).toContain("%26");
+    expect(url).toContain("%23");
+    expect(url).toContain("%0A");
+    expect(decodeURIComponent(url.slice("https://wa.me/?text=".length))).toBe(
+      message,
+    );
+  });
+
+  it("meng-encode pesan hasil format pesanan", () => {
+    const message = formatOrderMessage(makeOrder());
+    const url = buildWhatsAppUrl(message);
+
+    expect(decodeURIComponent(url.slice("https://wa.me/?text=".length))).toBe(
+      message,
+    );
   });
 });
