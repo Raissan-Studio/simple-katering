@@ -20,3 +20,5 @@ Buka [http://localhost:3000](http://localhost:3000).
 | `npm run dev` | Menjalankan server pengembangan |
 | `npm run build` | Membuat static export ke folder `out/` |
 | `npm run lint` | Menjalankan ESLint |
+| `npm test` | Menjalankan unit test |
+| `npm run typecheck` | Memeriksa tipe TypeScript |

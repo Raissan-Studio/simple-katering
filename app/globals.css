@@ -1,1 +1,82 @@
 @import "tailwindcss";
+
+:root {
+  --bg: #FFFFFF;
+  --surface: #F5F7F5;
+  --text: #1C2320;
+  --muted: #5A655F;
+  --line: #D9DFDB;
+  --control: #7A857F;
+  --primary: #1F5C45;
+  --primary-hover: #174835;
+  --on-primary: #FFFFFF;
+  --notice: #FCEFC0;
+  --error: #B3261E;
+  --focus: #1D6FD6;
+  --radius: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-control: var(--control);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-on-primary: var(--on-primary);
+  --color-notice: var(--notice);
+  --color-error: var(--error);
+  --color-focus: var(--focus);
+  --radius-control: var(--radius);
+  --font-sans: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 1rem;
+    scroll-padding-bottom: 12rem;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-plus-jakarta-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--notice);
+    color: var(--text);
+  }
+}
+
+.portion-input {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+.portion-input::-webkit-inner-spin-button,
+.portion-input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
